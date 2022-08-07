@@ -30,6 +30,19 @@ Welcome to the task-bldg wiki!
 
 ### 3. Plateauデータをダウンロードする
 
+![task-bldg_selectCity](https://user-images.githubusercontent.com/4383607/183315516-8b738b4a-db3d-4b0b-beac-c6fc60336a36.png)
+
+- 地図上のアイコンまたは自治体リストから興味のある地区を選択します
+
+![task-bldg_selectMesh](https://user-images.githubusercontent.com/4383607/183315580-bfd9e5c6-423c-45f6-af96-865516515874.png)
+
+- 地図上のアイコンまたはメッシュリストから興味のあるメッシュを選択します
+
+![task-bldg_tasks](https://user-images.githubusercontent.com/4383607/183315658-80179fe5-eac5-46e7-a17f-64aab20c5486.png)
+
+- 「ダウンロード」で選択したメッシュのPLATEAUデータを取得できます。
+
+
 ### 4. 担当する地区を登録する
 
 ### 5. OSMの編集を行う
