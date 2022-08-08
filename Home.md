@@ -53,6 +53,8 @@ Welcome to the task-bldg wiki!
 
 ### 5. OSMの編集を行う
 
+- 「ダウンロード」したファイルを使ってOpenStreetMapの編集をおこなう。（参照: [citygml-osmの使い方](https://github.com/yuuhayashi/citygml-osm/wiki/How_to_use)）
+
 ### 6. 編集完了の登録を行う
 
 - 編集がおわったら「編集完了」で「変更セットNo」を登録します。
