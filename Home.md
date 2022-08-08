@@ -68,3 +68,12 @@ Welcome to the task-bldg wiki!
 
 ### 7. 検証を行う
 
+![TaskStatus](https://user-images.githubusercontent.com/4383607/183530449-a6b6a074-0202-4528-8326-ca1e16e8caa7.png)
+
+
+- 他のマッパーが編集したタスクを「検証」することができます。
+
+- 「検証(NG)」の場合は「コメント」を入力する必要があります。
+
+![task-bldg_ng](https://user-images.githubusercontent.com/4383607/183530173-064c5567-9e9f-4556-a1a6-5f4d9cba1609.png)
+
