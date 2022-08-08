@@ -45,6 +45,12 @@ Welcome to the task-bldg wiki!
 
 ### 4. 担当する地区を登録する
 
+- 編集を行う前に「タスク予約」で宣言を行います。
+
+![task-bldg_reserve](https://user-images.githubusercontent.com/4383607/183425767-cd5fd3b1-f3bf-4cb5-973e-55d228b26941.png)
+
+- コメントを入力することもできます。
+
 ### 5. OSMの編集を行う
 
 ### 6. 編集完了の登録を行う
