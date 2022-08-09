@@ -6,6 +6,12 @@ Welcome to the task-bldg wiki!
 
 ![task-bldg_01](https://user-images.githubusercontent.com/4383607/183314618-e509e5c9-b6ad-48b7-b072-cd36c8569894.png)
 
+このサイトではPlateauで配布されているファイル単位を「タスク」とし、それぞれのタスクの作業進捗を管理するものです。
+
+タスクの基本的な進行は、「タスク予約」→「編集完了」→「検証(OK)」というフェーズで進めます。
+
+![TaskStatus](https://user-images.githubusercontent.com/4383607/183530449-a6b6a074-0202-4528-8326-ca1e16e8caa7.png)
+
 
 ## ポータルサイトの使い方
 
@@ -43,12 +49,6 @@ Welcome to the task-bldg wiki!
 - 「ダウンロード」で選択したメッシュのPLATEAUデータを取得できます。
 
 ------
-
-このサイトではPlateauで配布されているファイル単位を「タスク」とし、それぞれのタスクの作業進捗を管理するものです。
-
-タスクの基本的な進行は、「タスク予約」→「編集完了」→「検証(OK)」というフェーズで進めます。
-
-![TaskStatus](https://user-images.githubusercontent.com/4383607/183530449-a6b6a074-0202-4528-8326-ca1e16e8caa7.png)
 
 ### 4. 担当する地区を登録する
 
