@@ -10,7 +10,7 @@ Welcome to the task-bldg wiki!
 
 タスクの基本的な進行は、「タスク予約」→「編集完了」→「検証(OK)」というフェーズで進めます。
 
-![TaskStatus](https://user-images.githubusercontent.com/4383607/183530449-a6b6a074-0202-4528-8326-ca1e16e8caa7.png)
+![TaskStatus](https://user-images.githubusercontent.com/4383607/184044998-e04478a0-cbe9-401c-9f8c-eb6f3837bd89.png)
 
 
 ## ポータルサイトの使い方
