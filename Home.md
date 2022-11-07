@@ -21,11 +21,3 @@ Welcome to the task-bldg wiki!
 → [サイトの利用方法](HowToUse.md) にアクセスしてください。
 
 
----
-
-## 設計図
-
-- [クラス図](uml/class.png)
-- [controller](uml/controller.png)
-- [geojson](uml/geojson.png)
-- [TaskStatus](uml/TaskStatus.png)
