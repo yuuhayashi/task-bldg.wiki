@@ -12,11 +12,11 @@ state "NG" as NG #red {
 	NG : 事象
 }
 
-state "担当登録済み" as RESERVED #yellow {
+state "編集待ち" as RESERVED #yellow {
 	RESERVED : 担当者
 }
 
-state "インポート済み" as IMPORTED #lightgreen {
+state "検証待ち" as IMPORTED #lightgreen {
 	IMPORTED : 担当者
 	IMPORTED : 変更セットNo
 }

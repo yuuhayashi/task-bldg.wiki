@@ -1,0 +1,29 @@
+@startuml
+control "task-bldg\nサイト" as site order 20
+actor "利用者" as user order 10
+database "Database" as db order 30
+
+user -> site : access
+rnote over user,site
+	 ログインページ
+endrnote
+
+user -> site : access to "アカウントの登録"
+rnote over user,site
+	 アカウントの登録ページ
+endrnote
+
+user -> site : Form入力(マッパー名, パスワード, メールアドレス)
+site -> db : "マッパー名"が重複しているかどうかを検索する
+alt "マッパー名"が重複している
+	rnote over user,site
+		 「ユーザ名が重複しているため、登録できません」
+	endrnote
+else "マッパー名"が重複していない
+	site -> db : アカウント情報を記録する
+	rnote over user,site
+		 「アカウントを登録しました」
+	endrnote
+end
+
+@enduml

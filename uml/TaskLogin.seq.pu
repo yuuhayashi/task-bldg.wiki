@@ -1,0 +1,23 @@
+@startuml
+control "task-bldg\nサイト" as site order 20
+actor "利用者" as user order 10
+database "Database" as db order 30
+
+user -> site : access
+rnote over user,site
+	 ログインページ
+endrnote
+user -> site : Form入力(マッパー名, パスワード)
+
+site -> db : "マッパー名"と"パスワード"の組み合わせの検証
+alt "マッパー名"と"パスワード"が一致しない
+	rnote over user,site
+		 「"マッパー名"と"パスワード"が一致しません」
+	endrnote
+else "マッパー名"と"パスワード"が一致する
+	rnote over user,site
+		TOPページ
+	endrnote
+end
+
+@enduml

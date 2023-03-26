@@ -18,6 +18,5 @@ Welcome to the task-bldg wiki!
 
 このサイトの使い方は、
 
-→ [サイトの利用方法](HowToUse.md) にアクセスしてください。
-
+→ [サイトの利用方法](HowToUse) にアクセスしてください。
 

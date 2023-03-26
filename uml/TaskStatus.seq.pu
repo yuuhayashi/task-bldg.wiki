@@ -1,0 +1,17 @@
+@startuml
+control "task-bldg\nサイト" as site order 20
+actor "マッパー\n編集担当" as editor order 10
+actor "マッパー\n検証担当" as valid order 30
+
+site -> site : 準備（PlateauデータをOSMデータに変換）
+site -> site : 受付開始
+
+editor -> site : 地域の編集状況を確認する
+
+editor -> site : タスク予約(地域メッシュ, コメント)
+
+
+
+
+
+@enduml
