@@ -20,3 +20,12 @@ Welcome to the task-bldg wiki!
 
 → [サイトの利用方法](HowToUse) にアクセスしてください。
 
+
+## 内部仕様
+
+[内部仕様](Specification)
+
+
+## 顕在化した問題点
+
+[Issues](https://github.com/yuuhayashi/task-bldg/issues)
