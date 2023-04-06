@@ -3,39 +3,43 @@
 state "準備中" as PREPARATION #FFFFFF {
 }
 
-state "受付中" as ACCEPTING #orange {
+state "task-bldg" as MANAGED {
+	state "受付中" as ACCEPTING #orange {
+		state "未編集" as INIT #orange {
+		}
+		
+		state "NG" as NG #red {
+			NG : 担当者
+			NG : 種別
+			NG : 事象
+		}
+	}
+	
+	state "編集待ち" as RESERVED #yellow {
+		RESERVED : 担当者
+	}
+	
+	state "検証待ち" as IMPORTED #lightgreen {
+		IMPORTED : 担当者
+		IMPORTED : 変更セットNo
+	}
+	
+	state "完了" as END #green {
+		END : 担当者
+		END : 変更セットNo
+		END : 検証者
+	}
 }
 
-state "NG" as NG #red {
-	NG : 担当者
-	NG : 種別
-	NG : 事象
-}
+[*] --> PREPARATION	: PLATEAUに公開された
 
-state "編集待ち" as RESERVED #yellow {
-	RESERVED : 担当者
-}
+PREPARATION --> MANAGED	: PLATEAUデータをOSM形式に変換
 
-state "検証待ち" as IMPORTED #lightgreen {
-	IMPORTED : 担当者
-	IMPORTED : 変更セットNo
-}
-
-state "完了" as END #green {
-	END : 担当者
-	END : 変更セットNo
-	END : 検証者
-}
-
-[*] --> PREPARATION
-PREPARATION --> ACCEPTING
+MANAGED --> INIT
 ACCEPTING --> RESERVED	: 担当登録
-NG --> RESERVED	: 担当登録
-ACCEPTING --> IMPORTED	: 編集完了
-NG --> IMPORTED	: 編集完了
-RESERVED --> NG	: 編集中止
+
+RESERVED --> NG	: 編集中止['NG' または '未完']
 RESERVED --> IMPORTED	: 編集完了
-IMPORTED --> IMPORTED	: 編集完了
 ACCEPTING <- RESERVED	: 担当取消
 
 IMPORTED --> END	: 検証[OK]
