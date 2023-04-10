@@ -10,7 +10,7 @@ Welcome to the task-bldg wiki!
 
 タスクの基本的な進行は、「タスク予約」→「編集完了」→「検証(OK)」というフェーズで進めます。
 
-![TaskStatus](https://user-images.githubusercontent.com/4383607/184044998-e04478a0-cbe9-401c-9f8c-eb6f3837bd89.png)
+![TaskStatus](uml/TaskStatus.png)
 
 ---
 
@@ -20,6 +20,47 @@ Welcome to the task-bldg wiki!
 
 → [サイトの利用方法](HowToUse) にアクセスしてください。
 
+
+## 起動方法
+
+- `task-bldg-0.0.0.war` を起動
+
+	```
+	java -jar task-bldg-0.0.0.war
+	```
+
+- Webブラウザから `http://localhost:8083/task-bldg/` にアクセスする。
+
+
+## システム構築
+
+### リバースプロキシの設定
+
+- nginxを利用したリバースプロキシの設定例
+
+`/etc/nginx/conf.d/default.conf`
+
+	```
+	server {
+    server_name    surveyor.mydns.jp;
+
+    proxy_set_header    Host    $host;
+    proxy_set_header    X-Real-IP    $remote_addr;
+    proxy_set_header    X-Forwarded-Host       $host;
+    proxy_set_header    X-Forwarded-Server    $host;
+    proxy_set_header    X-Forwarded-For    $proxy_add_x_forwarded_for;
+
+	  location / {
+	        root /var/www/html;
+	        index   index.html index.htm;
+	  }
+	
+	  location /task-bldg/ {
+	        proxy_pass    http://192.168.0.203:8083/task-bldg/;
+	        proxy_redirect  http://192.168.0.203:8083/task-bldg/ http://surveyor.mydns.jp/task-bldg/;
+	  }
+	:
+	```
 
 ## 内部仕様
 

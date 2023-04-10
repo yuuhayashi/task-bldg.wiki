@@ -1,11 +1,11 @@
 @startuml
 
-state "準備中" as PREPARATION #FFFFFF {
+state "準備中\nPREPARATION" as PREPARATION #FFFFFF {
 }
 
 state "task-bldg" as MANAGED {
-	state "受付中" as ACCEPTING #orange {
-		state "未編集" as INIT #orange {
+	state "受付中\nACCEPTING" as ACCEPTING #orange {
+		state "未編集\nINIT" as INIT #orange {
 		}
 		
 		state "NG" as NG #red {
@@ -15,23 +15,25 @@ state "task-bldg" as MANAGED {
 		}
 	}
 	
-	state "編集待ち" as RESERVED #yellow {
+	state "編集待ち\nRESERVED" as RESERVED #yellow {
 		RESERVED : 担当者
 	}
 	
-	state "検証待ち" as IMPORTED #lightgreen {
+	state "検証待ち\nIMPORTED" as IMPORTED #lightgreen {
 		IMPORTED : 担当者
 		IMPORTED : 変更セットNo
 	}
 	
-	state "完了" as END #green {
-		END : 担当者
-		END : 変更セットNo
-		END : 検証者
+	state "完了\nEND" as END #green {
+		state "OK" as OK #green {
+			OK : 担当者
+			OK : 変更セットNo
+			OK : 検証者
+		}
 	}
 }
 
-[*] --> PREPARATION	: PLATEAUに公開された
+[*] --> PREPARATION	: PLATEAUに公開
 
 PREPARATION --> MANAGED	: PLATEAUデータをOSM形式に変換
 
@@ -42,7 +44,7 @@ RESERVED --> NG	: 編集中止['NG' または '未完']
 RESERVED --> IMPORTED	: 編集完了
 ACCEPTING <- RESERVED	: 担当取消
 
-IMPORTED --> END	: 検証[OK]
+IMPORTED -> OK	: 検証[OK]
 NG <- IMPORTED		: 検証[NG]
 
 @enduml
