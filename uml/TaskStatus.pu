@@ -5,14 +5,25 @@ state "準備中\nPREPARATION" as PREPARATION #FFFFFF {
 
 state "task-bldg" as MANAGED {
 	state "受付中\nACCEPTING" as ACCEPTING #orange {
-		state "未編集\nINIT" as INIT #orange {
+		state INIT <<entryPoint>>
+		
+		state "未編集\nINIT" as unEdit #orange {
+		}
+		state "未完了\nINCOMPLETE" as INCOMPLETE #orange {
 		}
 		
 		state "NG" as NG #red {
 			NG : 担当者
 			NG : 種別
 			NG : 事象
+			NG : (検証者)
 		}
+		state EDIT <<exitPoint>>
+		
+		INIT --> unEdit
+		unEdit --> EDIT
+		NG --> EDIT
+		INCOMPLETE --> EDIT
 	}
 	
 	state "編集待ち\nRESERVED" as RESERVED #yellow {
@@ -35,16 +46,18 @@ state "task-bldg" as MANAGED {
 
 [*] --> PREPARATION	: PLATEAUに公開
 
-PREPARATION --> MANAGED	: PLATEAUデータをOSM形式に変換
+PREPARATION --> INIT	: PLATEAUデータをOSM形式に変換
 
-MANAGED --> INIT
-ACCEPTING --> RESERVED	: 担当登録
+EDIT --> RESERVED	: 担当登録
 
-RESERVED --> NG	: 編集中止['NG' または '未完']
+NG <-- RESERVED	: 編集中止[NG]
+INCOMPLETE <-- RESERVED	: 編集中止[未完]
+ACCEPTING[H] <-- RESERVED	: 担当取消
+
 RESERVED --> IMPORTED	: 編集完了
-ACCEPTING <- RESERVED	: 担当取消
-
+NG <-- IMPORTED		: 検証[NG]
 IMPORTED -> OK	: 検証[OK]
-NG <- IMPORTED		: 検証[NG]
+
+END --> [*]
 
 @enduml

@@ -1,6 +1,6 @@
 @startuml
 
-state "register.html" as register {
+state "ユーザ登録\nregister.html\n/register" as register {
 	state "user" as register_user {
 		register_user : username
 		register_user : password
@@ -9,80 +9,99 @@ state "register.html" as register {
 	}
 }
 
-state "login" as login {
+state "ログイン\n/login" as login {
 	login : Username
 	login : Password
 }
+[*] --> login
+login --> login : [!success]
+register <-- login : 新規登録
 
 state sidebar {
-	state "ログイン" as login_
-	state "ログアウト" as logout_
-	state "BLDGデータリスト" as indeies_
-	state "マッパーリスト" as list_
-	state "管理" as admin_
-	state "使い方（外部リンク）" as howto_
-	logout_ --> logout_ : /logout
+    state "ログイン" as loginEntry <<entryPoint>>
+    state "ログイン" as loginExit <<exitPoint>>
+    state "使い方" as howtoExit <<exitPoint>>
+    state "ログアウト" as logoutExit <<exitPoint>>
+    state "BLDGデータリスト" as listExit <<exitPoint>>
+    state "マッパーリスト" as userExit <<exitPoint>>
+    state "管理" as adminExit <<exitPoint>>
+    login --> loginEntry : [success]
+    login <-- loginExit : "ログイン"ボタン
+    login <-- logoutExit : "ログアウト"ボタン
 }
 
-state "ユーザ一覧" as list {
-	state ユーザ {
-		ユーザ : id
-		ユーザ : username
-		ユーザ : email
-		ユーザ : role
-	}
+state "外部リンク\n/howto" as howto {
+    howto : "https://github.com/yuuhayashi/task-bldg/wiki"
+}
+howtoExit --> howto : "使い方（外部リンク）"
+
+state "main panel" as main {
+    state "BLDGデータリスト" as citiesEntry <<entryPoint>>
+    state "ユーザリスト" as usersEntry <<entryPoint>>
+    state "管理" as adminEntry <<entryPoint>>
+    
+    listExit --> citiesEntry
+    userExit --> usersEntry
+    adminExit --> adminEntry
+
+    state "リスト<ユーザ>\n/admin/list" as list {
+	    state ユーザ {
+		    ユーザ : id
+		    ユーザ : username
+		    ユーザ : email
+		    ユーザ : role
+	    }
+    }
+    usersEntry --> list
+
+    state "リスト<自治体データ>\n/city" as cities {
+	    state "自治体データ\n/city/{citycode}" as city_ {
+		    city_ : citycode
+		    city_ : cityname
+		    city_ : path
+            state "[ダウンロード]" as cityDownloadExit <<exitPoint>>
+            state "[削除]" as cityDeleteExit <<exitPoint>>
+            state "[タスク操作]" as cityOperateExit <<exitPoint>>
+	    }
+    }
+    cityDeleteExit --> cities[H] : /city/delete/{citycode}
+    citiesEntry --> cities : /city
+
+    state "リスト<地域メッシュ>\n/mesh/{citycode}" as meshes {
+        state "meshes" as meshesEntry <<entryPoint>>
+        cityOperateExit --> meshesEntry
+	    state "地域メッシュ" as mesh_ {
+            state "[ダウンロード]" as mesh_download {
+            }
+            state "[タスク操作]" as mesh_operate {
+            }
+	    }
+    }
+
+    state "タスク<タスクログ>\n/tasks" as tasks {
+	    tasks : [戻る]
+	    tasks : [ダウンロード]
+	    tasks : [担当登録]
+	    tasks : [担当取消]
+	    tasks : [編集完了]
+	    tasks : [検証(NG)]
+	    tasks : [検証(OK)]
+	    state "タスクログ\n/task" as task {
+		    task : citycode
+		    task : meshcode
+		    task : operation
+		    task : username
+		    task : updateTime
+	    }
+    }
+
+    state "管理\n/admin" as admin {
+	    admin : download
+    }
+    adminEntry --> admin
 }
 
-state cities {
-	state city_list {
-		city_list : *{citycode}
-		city_list : *{cityname}
-		city_list : *{path}
-	}
-}
-
-state meshes {
-	state mesh_list
-}
-
-state tasks {
-	state task_履歴
-}
-
-state task {
-	task : citycode
-	task : meshcode
-	task : operation
-	task : username
-	task : updateTime
-}
-
-state "管理" as admin {
-	admin : download
-}
-
-state "外部リンク" as howto {
-	howto : "https://github.com/yuuhayashi/task-bldg/wiki"
-}
-
-[*] --> sidebar
-
-register <-- login : /register 新規登録
-
-login <-- login_ : /login
-login --> login : [!success]
-login --> sidebar : [success]
-
-indeies_ --> cities : /city
-howto_ --> howto	: /howto
-
-list_ --> list : /admin/list
-cities --> cities : /city/delete/{citycode}
-cities --> meshes : /mesh/{citycode}
-meshes --> tasks : /tasks
-tasks -> task : /task
-tasks <- task : /tasks
-admin_ --> admin	: /admin
+mesh_operate --> tasks : /tasks
 admin --> admin		: /admin/download
 
 @enduml
