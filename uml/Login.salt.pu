@@ -1,0 +1,27 @@
+@startuml
+
+start
+
+repeat :ログインページ;
+
+	:
+	{{
+	salt
+	{+
+	<b>ログイン
+	  Name     | "osm name   "
+	  Password | "****     "
+	  [ ログイン ]
+	  --|--
+	  [新規登録]
+	}
+	}}
+	;
+	
+	:[ログイン]ボタン;
+	:`Name`と`Password`の組み合わせ照合|
+	
+repeat while (認証?) is (認証失敗) not (認証成功)
+
+end
+@enduml
