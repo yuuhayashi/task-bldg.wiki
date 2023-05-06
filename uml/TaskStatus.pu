@@ -20,7 +20,7 @@ state "task-bldg" as MANAGED {
 		}
 		state EDIT <<exitPoint>>
 		
-		INIT --> unEdit
+		INIT --> unEdit	: ノーオペ
 		unEdit --> EDIT
 		NG --> EDIT
 		INCOMPLETE --> EDIT
@@ -52,7 +52,6 @@ EDIT --> RESERVED	: 担当登録
 
 NG <-- RESERVED	: 編集中止[NG]
 INCOMPLETE <-- RESERVED	: 編集中止[未完]
-ACCEPTING[H] <-- RESERVED	: 担当取消
 
 RESERVED --> IMPORTED	: 編集完了
 NG <-- IMPORTED		: 検証[NG]

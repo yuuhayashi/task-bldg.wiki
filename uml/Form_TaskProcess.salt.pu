@@ -1,0 +1,26 @@
+@startuml
+
+start
+
+:`@{/task/process}`;
+
+:
+{{
+salt
+{+
+  コメント: | "comment.."
+  . | "$error"
+  . | "$message"
+  . | [bi-pencil-square]
+  --|--
+  [ 戻る ]
+}
+}}
+;
+
+:[ログイン]ボタン;
+:`Name`と`Password`の組み合わせ照合|
+	
+
+end
+@enduml

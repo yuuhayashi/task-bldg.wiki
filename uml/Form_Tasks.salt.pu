@@ -1,0 +1,29 @@
+@startuml
+
+start
+
+:`@{/task/process}`;
+
+:
+{{
+salt
+{+
+[ 戻る ] | [ダウンロード] | [担当登録] | [担当取消] | [編集完了] | [検証(NG)] | [検証(OK)]
+--|--|--|--|--|--|--
+
+  コメント: | "comment.."
+  . | "$error"
+  . | "$message"
+  . | [bi-pencil-square]
+  --|--
+  [ 戻る ]
+}
+}}
+;
+
+:[ログイン]ボタン;
+:`Name`と`Password`の組み合わせ照合|
+	
+
+end
+@enduml
