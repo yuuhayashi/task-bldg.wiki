@@ -9,10 +9,12 @@
 
 - 地図上のアイコンまたは自治体リストから興味のある地区を選択します
 
+![スクリーンショット 2023-10-07 15 55 53](https://github.com/yuuhayashi/task-bldg/assets/4383607/442dd9d7-1150-484d-ae5a-bece34a266f9)
 
-![task-bldg_selectMesh](https://user-images.githubusercontent.com/4383607/183315580-bfd9e5c6-423c-45f6-af96-865516515874.png)
-
-- 地図上のアイコンまたはメッシュリストから興味のあるメッシュを選択します
+- 緑色のアイコンはすでに編集済みの地域
+- 黄色のアイコンは編集予約されている地域（編集中）
+- 白色のアイコンは、まだ編集が行われていない地域
+ - 地図上のアイコンまたはメッシュリストから興味のあるメッシュを選択します
 
 ![task-bldg_tasks](https://user-images.githubusercontent.com/4383607/183315658-80179fe5-eac5-46e7-a17f-64aab20c5486.png)
 
