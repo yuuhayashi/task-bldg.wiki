@@ -1,5 +1,7 @@
 Welcome to the task-bldg wiki!
 
+![task-bldg-top](https://github.com/yuuhayashi/task-bldg/assets/4383607/77c2f95f-454d-41d7-9402-8cd27164da4f)
+
 # Plateau 3D都市データをOSMに反映させるための「タスク管理」ポータル
 
 [http://surveyor.mydns.jp/task-bldg/](http://surveyor.mydns.jp/task-bldg/)
