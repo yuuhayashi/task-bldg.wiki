@@ -3,27 +3,12 @@
 まずは、 [タスク管理ポータル](http://surveyor.mydns.jp/task-bldg/) にアクセスしてください。
 
 
-### 1. アカウントの登録
-
-![task-bldg_login](https://user-images.githubusercontent.com/4383607/183314994-30184ac0-2b39-4e97-8929-6fab902b1263.png)
-
-ログイン画面が表示されるので「新規登録はこちら」をクリック
-
-![task-bldg_register](https://user-images.githubusercontent.com/4383607/183315121-88cd87b8-5fe9-4f8f-b14a-95801384a44d.png)
-
-- 「マッパー名」にOpenStreetMapでのユーザ名を入力してください。
-- 「パスワード」には任意のパスワードを入力してください。（タスク管理ポータル内でのパスワードになります。）
-- 「メールアドレス」にはOpenStreetMapに登録しているメールアドレスを入力してください。（OSMアカウントの存在確認に使用します。タスク管理ポータルではメールアドレスを表示することはありません）
-
-### 2. ログイン
-
-登録したマッパー名とパスワードでログインしてください。
-
-### 3. Plateauデータをダウンロードする
+### １. Plateauデータをダウンロードする
 
 ![task-bldg_selectCity](https://user-images.githubusercontent.com/4383607/183315516-8b738b4a-db3d-4b0b-beac-c6fc60336a36.png)
 
 - 地図上のアイコンまたは自治体リストから興味のある地区を選択します
+
 
 ![task-bldg_selectMesh](https://user-images.githubusercontent.com/4383607/183315580-bfd9e5c6-423c-45f6-af96-865516515874.png)
 
@@ -35,17 +20,27 @@
 
 ------
 
-### 4. 担当する地区を登録する
+### 2. 担当する地区を登録する
 
 - 編集を行う前に「タスク予約」で宣言を行います。
 
-![task-bldg_reserve](https://user-images.githubusercontent.com/4383607/183425767-cd5fd3b1-f3bf-4cb5-973e-55d228b26941.png)
+![スクリーンショット 2023-10-07 15 28 02](https://github.com/yuuhayashi/task-bldg/assets/4383607/b6cd86a5-2cb8-42ad-9de3-833e97a2733a)
+
+- 「編集予約」ボタンをクリック
+
+![スクリーンショット 2023-10-07 15 30 36](https://github.com/yuuhayashi/task-bldg/assets/4383607/2e1fe57f-dd45-448d-8b66-8a706f68b02b)
+
+- 「編集者」の欄に、編集を行うユーザのOSMアカウント名を入力してください。
 
 - コメントを入力することもできます。
+
+- 入力したら、「編集者登録」ボタンをクリック
+
 
 ### 5. OSMの編集を行う
 
 - 「ダウンロード」したファイルを使ってOpenStreetMapの編集をおこなう。（参照: [citygml-osmの使い方](https://github.com/yuuhayashi/citygml-osm/wiki/How_to_use)）
+
 
 ### 6. 編集完了の登録を行う
 
