@@ -16,7 +16,7 @@
 - 白色のアイコンは、まだ編集が行われていない地域
  - 地図上のアイコンまたはメッシュリストから興味のあるメッシュを選択します
 
-![task-bldg_tasks](https://user-images.githubusercontent.com/4383607/183315658-80179fe5-eac5-46e7-a17f-64aab20c5486.png)
+![スクリーンショット 2023-10-07 16 00 38](https://github.com/yuuhayashi/task-bldg/assets/4383607/0aafd972-d8a3-4381-aaaf-1b6372829c78)
 
 - 「ダウンロード」で選択したメッシュのPLATEAUデータを取得できます。
 
