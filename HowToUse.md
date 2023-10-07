@@ -36,8 +36,12 @@
 
 - 入力したら、「編集者登録」ボタンをクリック
 
+![スクリーンショット 2023-10-07 15 36 31](https://github.com/yuuhayashi/task-bldg/assets/4383607/e4fc247a-8304-47cd-8af0-d35462f68219)
 
-### 5. OSMの編集を行う
+- タスクアイコンが黄色の RESERVED に変わります。
+
+
+### ３. OSMの編集を行う
 
 - 「ダウンロード」したファイルを使ってOpenStreetMapの編集をおこなう。（参照: [citygml-osmの使い方](https://github.com/yuuhayashi/citygml-osm/wiki/How_to_use)）
 
