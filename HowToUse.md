@@ -16,12 +16,22 @@
 - 緑色のアイコンはすでに編集済みの地域
 - 黄色のアイコンは編集予約されている地域（編集中）
 - 白色のアイコンは、まだ編集が行われていない地域
- - 地図上のアイコンまたはメッシュリストから興味のあるメッシュを選択します
+
+|<img width="720" alt="task-bldg_selectCity" src="https://github.com/yuuhayashi/task-bldg/assets/4383607/85a03628-645f-4e8f-a149-d2234354f712">|
+|:-:|
+
+- ポップアップの「タスク」リンク、またはメッシュリストの「タスク操作」ボタンから興味のあるメッシュを選択します
 
 |<img width="720" alt="task-bldg_selectCity" src="https://github.com/yuuhayashi/task-bldg/assets/4383607/0aafd972-d8a3-4381-aaaf-1b6372829c78">|
 |:-:|
 
-- 「ダウンロード」で選択したメッシュのPLATEAUデータを取得できます。
+- 「ダウンロード」ボタンで選択したメッシュのPLATEAUデータを取得できます。
+
+|<img width="720" alt="task-bldg_selectCity" src="https://github.com/yuuhayashi/task-bldg/assets/4383607/8ecd0bc8-e96c-4bab-9df2-c58263074388">|
+|:-:|
+
+- 地図上のアイコンから表示されるポップアップから PLATEAUデータを取得することもできます。
+- ポップアップに表示される「surveyYear」は、当該地域のPLATEAUデータの「測量年(uro:surveyYear)」を示しています。
 
 ------
 
