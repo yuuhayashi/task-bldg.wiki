@@ -2,50 +2,44 @@
 
 state "準備中\nPREPARATION" as PREPARATION #FFFFFF {
 }
-
-state "task-bldg" as MANAGED {
-	state "受付中\nACCEPTING" as ACCEPTING #orange {
-		state INIT <<entryPoint>>
-		
-		state "未編集\nINIT" as unEdit #orange {
-		}
-		
-		state "NG" as NG #red {
-			NG : 編集者
-			NG : 種別
-			NG : 事象
-		}
-
-		state "OK" as OK #green {
-			OK : 編集者
-			OK : 変更セットNo
-		}
-
-		state EDIT <<exitPoint>>
-		
-		INIT --> unEdit	: ノーオペ
-		unEdit --> EDIT
-		NG --> EDIT
-		OK --> EDIT
-	}
-	
-	state "編集待ち\nEDITING" as EDITING #yellow {
-		EDITING : 編集者
-	}
-}
-
 [*] --> PREPARATION	: PLATEAUに公開
 
-PREPARATION --> INIT	: PLATEAUデータをOSM形式に変換
+state "task-bldg" as MANAGED {
+	state INIT <<entryPoint>>
+    PREPARATION -> MANAGED	: PLATEAUデータをOSM形式に変換
+		
+	state "受付中\nACCEPTING" as ACCEPTING #orange {
+		INIT --> ACCEPTING
+	}
+	
+	state "予約済み\nRESERVED" as RESERVED #yellow {
+        RESERVED : 予約登録者
+	}
+    ACCEPTING -> RESERVED	: 編集予約
+    ACCEPTING <- RESERVED	: 予約取消
 
-EDIT --> EDITING	: 編集者登録
+    state "編集済み" as EDITING {
+        state EDIT <<entryPoint>>
+        ACCEPTING ---> EDITING	: 編集[OK]\n編集[NG]
+        RESERVED ---> EDITING	: 編集[OK]\n編集[NG]
+        EDITING <-- EDITING	: 編集[OK]\n編集[NG]
 
-NG <-- EDITING	: 編集中止[NG]
+	    state "NG" as NG #red {
+		    NG : 編集者
+		    NG : 種別
+		    NG : 事象
+	    }
 
-ACCEPTING[H] <-- EDITING	: 編集取消
+	    state "OK" as OK #green {
+		    OK : 編集者
+		    OK : 変更セットNo
+	    }
+        
+        EDIT --> NG	: 編集[NG]
+        EDIT --> OK	: 編集[OK]
+    }
 
-OK <-- EDITING	: 編集完了
 
-OK --> [*]
+}
 
 @enduml

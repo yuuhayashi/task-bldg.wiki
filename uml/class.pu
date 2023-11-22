@@ -32,14 +32,15 @@ database "h2" as db {
 	city |o--|{ citymesh
 	
 	entity task {
-		+currentId : VARCHAR 255
-		preId : VARCHAR 255
+		+current_id : VARCHAR 255
+		pre_id : VARCHAR 255
 		citycode : VARCHAR 255
 		meshcode : VARCHAR 255
 		status : Status
 		username : VARCHAR 255
-		validator : VARCHAR 255
-		operation : Operation
+		changeset : @NumberFormat
+		comment : string
+		operation : @Enumerated(EnumType.ORDINAL)
 		updateTime : Date
 		mesh : @ManyToOne
 	}
